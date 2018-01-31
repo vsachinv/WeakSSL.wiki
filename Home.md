@@ -3,8 +3,15 @@ This plugin deliberately breaks SSL for you by acceptingany SSL certificate.
 
 # Installation
 
-```
-$ grails install-plugin weak-ssl
+```groovy
+repositories {
+  ...
+  maven { url "http://dl.bintray.com/sachinverma/plugins" }
+}
+
+dependencies {
+    compile 'org.grails.plugins:WeakSSL:3.0-M1'
+} 
 ```
 ## Description
 
