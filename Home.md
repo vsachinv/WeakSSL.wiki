@@ -33,11 +33,19 @@ sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid
 	at java.security.cert.CertPathBuilder.build(CertPathBuilder.java:238)
 ```
 
-To fix this problem in development and test environments add this plugin.
+To fix this problem in development and test environments add this plugin dependency in build.gradle.
 
+```groovy
+repositories {
+  ...
+  maven { url "http://dl.bintray.com/sachinverma/plugins" }
+}
+
+dependencies {
+    compile 'org.grails.plugins:WeakSSL:3.0-M1'
+} 
 ```
-$ grails install-plugin weak-ssl
-```
+
 now run in https mode
 ```
 $ grails run-app -https
