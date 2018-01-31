@@ -17,7 +17,7 @@ If you are running an application in test that uses SSL and you attempt to conne
 
 **For example:**
 
-```
+```groovy
 def text = new URL("https://localhost:8443/${myapp}").text
 ```
 produces this error
@@ -26,7 +26,7 @@ sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid
 	at java.security.cert.CertPathBuilder.build(CertPathBuilder.java:238)
 ```
 
-To fix this problem in development and test environments install this plugin.
+To fix this problem in development and test environments add this plugin.
 
 ```
 $ grails install-plugin weak-ssl
@@ -39,16 +39,16 @@ trust certain hosts
 Configure a list of trusted host names. These are hosts that we will trust the certificates from even if they are self-signed.
 
 **Config.groovy**
-```
+```groovy
 weakssl.trustedhosts = ['myhost','myotherhost','localhost','someotherhost']
 ```
 
 trust all
 Force trusted mode SSL to work in all contexts. The trustAll setting breaks the SSL certificate provider causing Java to trust all certificates presented to it. I strongly caution against using this mode in production.
 
-Config.groovy
+**application.groovy or application.yml**
 
-```
+```groovy
 trustAll = true
 ```
 If the trustAll mode is used in production, the grails app will print a warning statement that the trusting provider is enabled in a production environment then proceed as if it were in a test or development environment.
